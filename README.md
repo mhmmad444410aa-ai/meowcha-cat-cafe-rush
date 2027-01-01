@@ -13,10 +13,10 @@ Use Node.js 22 or newer with npm. Run npm ci and bash build.sh.
 The HTML template is `index`. The Blender mesh data is in data.json. The other embedded assets are in icons.json and media.json. See [asset credits](CREDITS.md).
 Optional smoke tests use Chromium at /usr/bin/chromium and Python Playwright. Run bash test.sh. They use a controlled frame clock with rendering disabled to test input and game rules. Check visual appearance separately on real hardware.
 
-## Android offline test package
-This build uses the Android System WebView with DOM storage and no internet permission. It targets SDK 35, minimum API 26, and needs current WebView with WebGL 2 and DecompressionStream. Game data is stored in the app sandbox separately from browser data. Do not uninstall the app to update it if you want to keep progress. Updates require the same signing key. The preview key is not included in source. Choose your own private key before distribution.
+## Android 3.3
+This build uses the Android System WebView with DOM storage and optional online Huawei Petal Ads. It targets SDK 35, minimum API 26, and needs current WebView with WebGL 2 and DecompressionStream. Game data is stored in the app sandbox separately from browser data. Do not uninstall the app to update it if you want to keep progress. Updates require the same signing key. The preview key is not included in source. Choose your own private key before distribution.
 
-Rebuild on Linux with Java 21 and zip. Build the web game first. In android/ place ECJ 3.39.0 as ecj.jar, set TOOLS to the absolute Android SDK build-tools 35.0.0 directory and ANDROID_JAR to platforms/android-35/android.jar. Place your signing keystore at demo.jks and export its password via KEYPASS. Run bash make.sh ../Meowcha-Cat-Cafe-Rush.html. This creates Meowcha.apk for sideload tests. No store publishing configuration is included.
+Build with Java 17, Android SDK 35 and Gradle 8.9. Run bash make.sh ../Meowcha-Cat-Cafe-Rush.html from android/ after building the web game. Use the Android release workflow for signed APKs. Banner and interstitial ads require session opt-in. Test with Huawei test placements before interacting with ads.
 https://developer.android.com/tools/releases/build-tools
 https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.39.0/
 https://developer.android.com/develop/ui/views/layout/webapps/webview
