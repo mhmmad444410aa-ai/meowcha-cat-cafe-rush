@@ -31,7 +31,6 @@ jobs:
         env:
           STORE: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
-          ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
@@ -41,11 +40,10 @@ jobs:
           test -n "$STORE" && test -n "$STORE_PASS" || exit 1
           printf '%s' "$STORE" | tr -d '[:space:]' | base64 -d > "$ks"
           export KEY_PASS="${KEY_PASS:-$STORE_PASS}"
-          ALIAS=$(printf "%s" "$ALIAS" | tr -d "\r\n")
-          args=()
-          if [[ -n "$ALIAS" ]]; then args+=(--ks-key-alias "$ALIAS"); fi
+          export STORE_PASS=$(printf "%s" "$STORE_PASS" | tr -d "\r\n")
+          export KEY_PASS=$(printf "%s" "$KEY_PASS" | tr -d "\r\n")
           T="$ANDROID_HOME/build-tools/35.0.0"
-          "$T/apksigner" sign --ks "$ks" "${args[@]}" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out Meowcha-release.apk aligned.apk
+          "$T/apksigner" sign --ks "$ks" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out Meowcha-release.apk aligned.apk
           "$T/apksigner" verify --verbose --print-certs Meowcha-release.apk
           "$T/zipalign" -c 4 Meowcha-release.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
