@@ -1,0 +1,21 @@
+name: Publish verified Android 3.2
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify signed build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/18382230141/zip" > release.zip
+          echo 'e89591586094b9cf340af4844288620080070d6ad83da3e27b9a654f5dd24b56  release.zip' | sha256sum -c -
+          unzip release.zip Meowcha-release.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs Meowcha-release.apk | grep -F '841184506eda77aac403a9d0c9ad12dfde2015616351bfa264d68bfe228b541a'
+          gh release create v3.2 Meowcha-release.apk --target 6f73f3ed1c24a7b445d0be4d593535100421f5c8 --title 'Meowcha: Cat Cafe Rush 3.2' --notes 'Signed APK for Android 8.0 and later. Download Meowcha-release.apk under Assets. Requires an updated Android System WebView.'
