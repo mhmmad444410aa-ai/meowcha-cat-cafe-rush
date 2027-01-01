@@ -21,3 +21,6 @@ mock*.js
 test.html
 win.png
 Meowcha-Cat-Cafe-Rush.html
+
+android/build/
+android/.gradle/

@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+ namespace 'game.meowcha.rush'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'game.meowcha.rush'
+  minSdk 26
+  targetSdk 35
+  versionCode 33
+  versionName '3.3'
+ }
+ sourceSets.main {
+  manifest.srcFile 'AndroidManifest.xml'
+  java.srcDirs = ['.']
+  java.include '*.java'
+  res.srcDirs = ['res']
+  assets.srcDirs = ['assets']
+ }
+}
+dependencies {
+ implementation 'com.huawei.hms:ads-banner:13.4.92.300'
+ implementation 'com.huawei.hms:ads-interstitial:13.4.92.300'
+}
