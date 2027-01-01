@@ -1,4 +1,4 @@
-# Meowcha: Cat Cafe Rush 3.2
+# Meowcha: Cat Cafe Rush 3.3
 
 <img src="android/res/drawable-nodpi/icon.png" width="112" alt="Meowcha cat barista">
 
@@ -18,7 +18,6 @@ This build uses the Android System WebView with DOM storage and optional online 
 
 Build with Java 17, Android SDK 35 and Gradle 8.9. Run bash make.sh ../Meowcha-Cat-Cafe-Rush.html from android/ after building the web game. Use the Android release workflow for signed APKs. Banner and interstitial ads require session opt-in. Test with Huawei test placements before interacting with ads.
 https://developer.android.com/tools/releases/build-tools
-https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.39.0/
 https://developer.android.com/develop/ui/views/layout/webapps/webview
 
 ## Test on physical devices

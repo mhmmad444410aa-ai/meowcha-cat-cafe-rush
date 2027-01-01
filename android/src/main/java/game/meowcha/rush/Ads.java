@@ -89,6 +89,10 @@ final class Ads {
     if(resumed&&ready!=null&&now-last>=60000&&ready.isLoaded()){
      last=now;
      showing=ready;ready=null;
+     final InterstitialAd current=showing;
+     root.postDelayed(()->{
+      if(!dead&&showing==current&&resumed&&game.hasWindowFocus())done(current);
+     },6000);
      showing.show(game);
      return;
     }
@@ -99,6 +103,10 @@ final class Ads {
  }
  void resume(){
   resumed=true;
+  if(showing!=null){
+   final InterstitialAd current=showing;
+   root.postDelayed(()->{if(!dead&&resumed&&game.hasWindowFocus())done(current);},1200);
+  }
   if(banner!=null)banner.resume();
   resumeRound();
  }
