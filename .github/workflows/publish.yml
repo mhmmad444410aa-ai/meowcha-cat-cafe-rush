@@ -24,4 +24,4 @@ jobs:
           unzip -p "$apk" classes.dex | strings > dex.txt
           grep -Fqx 'm3qbu0708m' dex.txt
           grep -Fqx 'r4nlec1yvz' dex.txt
-          gh release create v3.3 "$apk" --prerelease --target 622e2efa0dd522614c2b78e6e4fa1278056fe334 --title 'Meowcha: Cat Cafe Rush 3.3 • Android preview' --notes 'Signed Android preview. Optional Huawei Petal Ads with a single bottom banner and interstitials between shifts. Requires network and compatible services for ad delivery. Gameplay remains available offline. Physical device testing pending.'
+          gh release upload v3.3 "$apk"
