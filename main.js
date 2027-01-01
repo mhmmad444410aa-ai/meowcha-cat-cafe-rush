@@ -348,7 +348,7 @@ function resumeGame(){
  if(panel.open)panel.close()
  active=true;screen='playing';prev=performance.now();keysDown={};down=null
 }
-document.addEventListener('gameback',()=>{if(active)pause();else if(screen!=='home')backAction()})
+document.addEventListener('gameback',()=>{if(roundPending)return;if(active)pause();else if(screen!=='home')backAction()})
 
 function menu(type,title,desc,primary,fn,actions=[],extra=''){
  $('go').disabled=false;backAction=type==='pause'?resumeGame:type==='store'||type==='guide'?fn:home;panel.scrollTop=0;active=false;release();document.body.classList.remove("hot");keysDown={};screen=type;panel.className=type
@@ -387,6 +387,22 @@ function shop(back){
  ;[...$('extra').children].forEach((b,i)=>b.onclick=()=>{if(save.buy[i]||save.wallet<prices[i])return;save.wallet-=prices[i];save.buy[i]=1;write();beep(780);shop(back)})
 }
 function pause(){menu('pause','Paused','Clock stopped'+(avg?' · '+avg+' FPS'+(quality<1?' · Lite':''):''),'Resume',resumeGame,[['store','Shop',()=>shop(pause)],['again','Retry',()=>start(level,endless)],['help','How to Play',()=>help(pause)],['home','Home',home]])}
+let roundPending=false
+function nextRound(play){
+ if(roundPending)return
+ if(!window.CafeAds)return play()
+ roundPending=true
+ panel.inert=true
+ const proceed=()=>{
+  if(!roundPending)return
+  window.removeEventListener('roundready',proceed)
+  roundPending=false
+  panel.inert=false
+  play()
+ }
+ window.addEventListener('roundready',proceed)
+ try{window.CafeAds.betweenRounds()}catch{proceed()}
+}
 function finish(win){
  active=false;let reward=win||endless?coins:Math.floor(coins/4);save.totals.orders+=served;save.totals.gold+=stats.gold;save.totals.combo=Math.max(save.totals.combo,streak)
  save.wallet+=reward
@@ -396,8 +412,8 @@ function finish(win){
  write()
  function results(){
  let text=endless?'Best  •  '+save.record:win?'Shift complete ✓   ·   10s left '+(time>=10?'✓':'–')+'\n3 in a row '+(streak>=3?'✓':'–'):'Try using Boost to move faster'
- menu(win?'win':'end',endless?'Survival Over':win?level===9?'Café Champion!':'You beat Day '+level+'!':'Time’s Up!',text,win&&level<9?'Next Day':win?'Survival':'Try Again',()=>win?level===9?start(1,true):start(level+1):start(level,endless),
- [['store','Shop',()=>shop(results)],['home','Home',home],...(win?[['again','Replay for more stars',()=>start(level)]]:[])],
+ menu(win?'win':'end',endless?'Survival Over':win?level===9?'Café Champion!':'You beat Day '+level+'!':'Time’s Up!',text,win&&level<9?'Next Day':win?'Survival':'Try Again',()=>nextRound(()=>win?level===9?start(1,true):start(level+1):start(level,endless)),
+ [['store','Shop',()=>shop(results)],['home','Home',home],...(win?[['again','Replay for more stars',()=>nextRound(()=>start(level))]]:[])],
  (win?'<div id=stars>'+[1,2,3].map(i=>'<span style="color:'+(stars>=i?'#ffbe32':'#d7cabc')+'">★</span>').join('')+'</div>':'')+'<div class=stat><span>'+served+(served===1?' order':' orders')+'</span><span>+'+reward+' coins</span></div>')
  }
  results();beep(win?980:190)
