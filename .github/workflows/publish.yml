@@ -1,4 +1,4 @@
-name: Publish verified Android 3.2
+name: Publish verified Android 3.3
 on: workflow_dispatch
 permissions:
   actions: read
@@ -14,8 +14,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -eo pipefail
-          gh api "repos/$GH_REPO/actions/artifacts/18382230141/zip" > release.zip
-          echo 'e89591586094b9cf340af4844288620080070d6ad83da3e27b9a654f5dd24b56  release.zip' | sha256sum -c -
+          gh api "repos/$GH_REPO/actions/artifacts/18382192016/zip" > release.zip
+          echo '77fabcb2d6dc48fa72c873a84dbaa5d05ded0e185c5db7b24b2aa0c68d51a49a  release.zip' | sha256sum -c -
           unzip release.zip Meowcha-release.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs Meowcha-release.apk | grep -F '841184506eda77aac403a9d0c9ad12dfde2015616351bfa264d68bfe228b541a'
-          gh release create v3.2 Meowcha-release.apk --target 6f73f3ed1c24a7b445d0be4d593535100421f5c8 --title 'Meowcha: Cat Cafe Rush 3.2' --notes 'Signed APK for Android 8.0 and later. Download Meowcha-release.apk under Assets. Requires an updated Android System WebView.'
+          apk=Meowcha-release.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > badging.txt
+          grep -F "package: name='game.meowcha.rush' versionCode='33' versionName='3.3'" badging.txt
+          unzip -p "$apk" classes.dex | strings > dex.txt
+          grep -Fqx 'm3qbu0708m' dex.txt
+          grep -Fqx 'r4nlec1yvz' dex.txt
+          gh release create v3.3 "$apk" --prerelease --target 622e2efa0dd522614c2b78e6e4fa1278056fe334 --title 'Meowcha: Cat Cafe Rush 3.3 • Android preview' --notes 'Signed Android preview. Optional Huawei Petal Ads with a single bottom banner and interstitials between shifts. Requires network and compatible services for ad delivery. Gameplay remains available offline. Physical device testing pending.'
