@@ -29,10 +29,10 @@ jobs:
       - name: Sign and verify
         working-directory: android
         env:
-          STORE: ${{ secrets.KEYSTORE_BASE64 || secrets.ANDROID_KEYSTORE_BASE64 || secrets.SIGNING_KEY }}
-          STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD || secrets.STORE_PASSWORD }}
-          ALIAS: ${{ secrets.KEY_ALIAS || secrets.ANDROID_KEY_ALIAS || secrets.ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASSWORD || secrets.ANDROID_KEY_PASSWORD }}
+          STORE: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
           umask 077
@@ -41,6 +41,7 @@ jobs:
           test -n "$STORE" && test -n "$STORE_PASS" || exit 1
           printf '%s' "$STORE" | tr -d '[:space:]' | base64 -d > "$ks"
           export KEY_PASS="${KEY_PASS:-$STORE_PASS}"
+          ALIAS=$(printf "%s" "$ALIAS" | tr -d "\r\n")
           args=()
           if [[ -n "$ALIAS" ]]; then args+=(--ks-key-alias "$ALIAS"); fi
           T="$ANDROID_HOME/build-tools/35.0.0"
