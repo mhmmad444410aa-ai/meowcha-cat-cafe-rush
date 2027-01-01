@@ -32,9 +32,9 @@ GitHub hosts this notice and may log IP addresses and technical requests for sec
 
 ### Contact the developer
 
-For general privacy questions, contact mhmmad444410aa-ai through the game’s GitHub Issues. Posts are public. Never include personal details, passwords or device identifiers.
+For privacy questions or requests, email the developer at mhmmad444410aa@gmail.com. Include the game name and avoid sending passwords or device identifiers.
 
-- [Ask on GitHub](https://github.com/mhmmad444410aa-ai/meowcha-cat-cafe-rush/issues/new)
+- [Email the developer](mailto:mhmmad444410aa@gmail.com)
 - [Huawei privacy](https://consumer.huawei.com/en/privacy/privacy-policy/)
 - [GitHub privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 
@@ -70,9 +70,9 @@ For general privacy questions, contact mhmmad444410aa-ai through the game’s Gi
 
 ### التواصل مع المطوّر
 
-للأسئلة العامة حول الخصوصية تواصل مع المطوّر mhmmad444410aa-ai عبر قسم Issues في مستودع اللعبة. المشاركات علنية، فلا تنشر معلومات شخصية أو كلمات مرور أو معرّفات أجهزة.
+للاستفسارات وطلبات الخصوصية، راسل المطوّر على mhmmad444410aa@gmail.com واذكر اسم اللعبة دون إرسال كلمات المرور أو معرّفات الأجهزة.
 
-- [اسأل عبر GitHub](https://github.com/mhmmad444410aa-ai/meowcha-cat-cafe-rush/issues/new)
+- [راسل المطوّر](mailto:mhmmad444410aa@gmail.com)
 - [خصوصية هواوي](https://consumer.huawei.com/en/privacy/privacy-policy/)
 - [خصوصية GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 

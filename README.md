@@ -1,6 +1,6 @@
 # Meowcha: Cat Cafe Rush 3.3
 
-[Privacy Policy · سياسة الخصوصية](PRIVACY.md)
+[Privacy Policy · سياسة الخصوصية](https://mhmmad444410aa-ai.github.io/Privacy-Policies/meowcha/)
 <img src="android/res/drawable-nodpi/icon.png" width="112" alt="Meowcha cat barista">
 
 Serve the first cat in line by dragging its order onto it, or tap the food and then the cat. Play nine shifts across three cafés, unlock upgrades and outfits, or try Survival with three hearts.
